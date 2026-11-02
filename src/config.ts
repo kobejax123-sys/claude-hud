@@ -105,9 +105,9 @@ export interface HudColorOverrides {
   barEmpty: string;
 }
 
-// sessionTokens, cost and compactions are left out so they keep their built-in place (the tokens
-// summary's and the compactions count's last lines, cost on the first line) until they're placed.
-const PLACED_ON_REQUEST: readonly HudElement[] = ['sessionTokens', 'cost', 'compactions'];
+// sessionTokens, cost, compactions and cacheHitRate are left out so they keep their built-in place
+// (cost on the first line, the others on the last lines) until they're placed.
+const PLACED_ON_REQUEST: readonly HudElement[] = ['sessionTokens', 'cost', 'compactions', 'cacheHitRate'];
 export const DEFAULT_ELEMENT_ORDER: HudElement[] = ELEMENTS.filter(element => !PLACED_ON_REQUEST.includes(element));
 export const DEFAULT_MERGE_GROUPS: HudElement[][] = [['context', 'usage']];
 // Empty keeps each renderer's native order until the user moves a segment.

@@ -148,11 +148,12 @@ export function expandedLines(f: Frame): string[] {
     const tokens = elementLine(f, 'sessionTokens');
     if (tokens) lines.push(tokens);
   }
-  // The compactions count works the same way.
-  if (!order.includes('compactions')) {
-    const compactions = elementLine(f, 'compactions');
-    if (compactions) lines.push(compactions);
-  }
+  // Until placed in elementOrder, the cache hit rate and the compactions count share the last line.
+  const stats = [
+    order.includes('cacheHitRate') ? null : cacheHitRateLine(f),
+    order.includes('compactions') ? null : compactionsPart(f),
+  ].filter(Boolean);
+  if (stats.length > 0) lines.push(stats.join(' │ '));
 
   const firstActivity = rows.findIndex(({ activity }) => activity);
   if (f.config?.showSeparators && firstActivity > 0) {
