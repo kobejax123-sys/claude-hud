@@ -15,7 +15,7 @@ const UNSAFE_CONFIG_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 const LANGUAGES = ['en', 'zh', 'zh-Hans', 'zh-Hant', 'zh-TW'] as const satisfies readonly Language[];
 const LINE_LAYOUTS = ['compact', 'expanded'] as const;
 const PATH_LEVELS = [1, 2, 3, 'full'] as const;
-const CONTEXT_VALUE_MODES = ['percent', 'tokens', 'remaining', 'both'] as const;
+const CONTEXT_VALUE_MODES = ['percent', 'tokens', 'used', 'percentUsed', 'remaining', 'both'] as const;
 const USAGE_VALUE_MODES = ['percent', 'remaining'] as const;
 const GIT_BRANCH_OVERFLOW_MODES = ['truncate', 'wrap'] as const;
 // full: display name as-is; compact: drop the context-window suffix; short: also drop "Claude ".

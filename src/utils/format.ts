@@ -7,14 +7,18 @@ export function formatTokens(n: number): string {
   return n.toString();
 }
 
-// percent → "45%", tokens → "45k/200k", remaining → "55%", both → "45% (45k/200k)".
+const usedTokensUsed = (tokens: number) => `${formatTokens(tokens).replace(/k$/, 'K')} Used`;
+
+// percent → "45%", tokens → "45k/200k", used → "(45K Used)", percentUsed → "45% (45K Used)", remaining → "55%", both → "45% (45k/200k)".
 export function formatContextValue(
   context: ContextUsage,
-  mode: 'percent' | 'tokens' | 'remaining' | 'both',
+  mode: 'percent' | 'tokens' | 'used' | 'percentUsed' | 'remaining' | 'both',
 ): string {
   const { percent, tokens, size } = context;
   const ratio = size > 0 ? `${formatTokens(tokens)}/${formatTokens(size)}` : formatTokens(tokens);
   if (mode === 'tokens') return ratio;
+  if (mode === 'used') return `(${usedTokensUsed(tokens)})`;
+  if (mode === 'percentUsed') return `${percent}% (${usedTokensUsed(tokens)})`;
   if (mode === 'both') return size > 0 ? `${percent}% (${ratio})` : `${percent}%`;
   if (mode === 'remaining') return `${Math.max(0, 100 - percent)}%`;
   return `${percent}%`;
