@@ -7,9 +7,9 @@ export function formatTokens(n: number): string {
   return n.toString();
 }
 
-const usedTokensUsed = (tokens: number) => `${formatTokens(tokens).replace(/k$/, 'K')} Used`;
+const usedTokensUsed = (tokens: number) => `${formatTokens(tokens)} used`;
 
-// percent → "45%", tokens → "45k/200k", used → "(45K Used)", percentUsed → "45% (45K Used)", remaining → "55%", both → "45% (45k/200k)".
+// percent → "45%", tokens → "45k/200k", used → "(45k used)", percentUsed → "45% (45k used)", remaining → "55%", both → "45% (45k/200k)".
 export function formatContextValue(
   context: ContextUsage,
   mode: 'percent' | 'tokens' | 'used' | 'percentUsed' | 'remaining' | 'both',

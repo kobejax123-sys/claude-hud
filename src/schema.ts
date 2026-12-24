@@ -37,7 +37,7 @@ export const DESCRIPTIONS: Record<string, string> = {
   "display.showAddedDirs": "Show extra workspace directories from `/add-dir` (e.g. `+sparkle +lib-foo`); empty array renders nothing. In both layouts at most 5 dirs render (overflow shown as `+N more`) and basenames are truncated to 24 chars with `…`",
   "display.addedDirsLayout": "`inline` puts dirs next to the project name with a `+name` prefix per dir; `line` renders them on a separate `Added dirs: name1, name2` line (no `+` prefix, comma-separated)",
   "display.showContextBar": "Show visual context bar `████░░░░░░`",
-  "display.contextValue": "Context display format (`45%`, `45k/200k`, `(45K Used)` tokens only, `45% (45K Used)` percent plus used tokens, `55%` remaining, or `45% (45k/200k)`)",
+  "display.contextValue": "Context display format (`45%`, `45k/200k`, `(45k used)` tokens only, `45% (45k used)` percent plus used tokens, `55%` remaining, or `45% (45k/200k)`)",
   "display.autoCompactWindow": "When set to a positive number such as `200000`, compute the context percentage against this auto-compact window instead of the full model context window, matching the `/context` figure. Leave unset or `null` to preserve default full-window behavior.",
   "display.showConfigCounts": "Show CLAUDE.md, rules, MCPs, hooks counts",
   "display.environmentThreshold": "Hide the config counts until their total reaches this number (0 = always show)",
