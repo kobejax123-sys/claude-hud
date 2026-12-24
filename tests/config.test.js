@@ -95,7 +95,7 @@ test('enum options accept only their listed values', () => {
     pathLevels: [1, 2, 3, 'full'],
     'gitStatus.branchOverflow': ['truncate', 'wrap'],
     'display.addedDirsLayout': ['inline', 'line'],
-    'display.contextValue': ['percent', 'tokens', 'remaining', 'both'],
+    'display.contextValue': ['percent', 'tokens', 'used', 'percentUsed', 'remaining', 'both'],
     'display.weeklyCostPeriod': ['quota', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
     'display.usageValue': ['percent', 'remaining'],
     'display.effortFormat': ['full', 'symbol', 'text'],
