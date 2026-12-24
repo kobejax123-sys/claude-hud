@@ -47,7 +47,7 @@ export const DESCRIPTIONS: Record<string, string> = {
   "display.showWeeklyCost": "Show spend since the weekly quota window opened as `Week $123.45`, from the same ledger as `showDailyCost`. Subscribers only: needs the 7-day usage window",
   "display.showOutputStyle": "Show the current output style as `style: <name>`",
   "display.showDuration": "Show how long the session has been running, e.g. `⏱️ 5m`",
-  "display.showSpeed": "Show the output speed measured from Claude Code's OpenTelemetry export, `out: 85 tps`; `out: --` until a request is measured or when telemetry is off",
+  "display.showSpeed": "Show the output speed measured from Claude Code's OpenTelemetry export, `speed: 85 tps`; `speed: --` until a request is measured or when telemetry is off",
   "display.showUsage": "Show Claude subscriber usage limits when available",
   "display.usageValue": "Usage display format (`25%` used, or `75%` remaining)",
   "display.usageBarEnabled": "Display usage as visual bar instead of text",

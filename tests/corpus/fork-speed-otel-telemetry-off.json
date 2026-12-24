@@ -1,5 +1,5 @@
 {
-  "note": "display.showSpeed with telemetry off: the otel.speed probe answers null and the segment holds its place as out: --, with no estimate.",
+  "note": "display.showSpeed with telemetry off: the otel.speed probe answers null and the segment holds its place as speed: --, with no estimate.",
   "columns": 100,
   "config": {
     "display": {
@@ -21,7 +21,7 @@
   },
   "expect": [
     "exit 0",
-    "contains out: --",
+    "contains speed: --",
     "lacks tps",
     "no line wider than columns"
   ]

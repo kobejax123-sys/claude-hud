@@ -176,11 +176,20 @@ export function costPart(f: Frame): string | null {
   return labeled(f, parts.join(' | '));
 }
 
-/** `out: 85 tps`, holding the last measured rate; `out: --` until one exists. */
+function speedEmoji(tps: number): string {
+  if (tps < 70) return '🐢';
+  if (tps <= 90) return '🚗';
+  if (tps <= 110) return '🚄';
+  if (tps <= 130) return '✈️';
+  if (tps <= 160) return '🚀';
+  return '🛸';
+}
+
+/** `speed: 85 tps 🚗`, holding the last measured rate; `speed: --` until one exists. */
 export function speedPart(f: Frame): string | null {
   if (!f.config?.display?.showSpeed) return null;
-  const value = f.outputSpeed === null ? '--' : `${Math.round(f.outputSpeed)} ${t('format.tokPerSec')}`;
-  return labeled(f, `${t('format.out')}: ${value}`);
+  const value = f.outputSpeed === null ? '--' : `${Math.round(f.outputSpeed)} ${t('format.tokPerSec')} ${speedEmoji(Math.round(f.outputSpeed))}`;
+  return labeled(f, `speed: ${value}`);
 }
 
 export function authPart(f: Frame): string | null {
