@@ -4,6 +4,15 @@ All notable changes to Claude HUD will be documented in this file.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-24
+
+### Added
+- `display.contextValue` gains `used` (`(45K Used)`) and `percentUsed` (`45% (45K Used)`) modes, showing the used tokens without the context window size.
+- `display.showSpeed` shows a tiered transport emoji beside the rate: `speed: 85 tps 🚗` (🐢 <70, 🚗 70-90, 🚄 91-110, ✈️ 111-130, 🚀 131-160, 🛸 >160).
+
+### Changed
+- `display.showSpeed` labels its segment `speed:` instead of `out:`.
+
 ## [0.16.0] - 2026-11-06
 
 ### Added
