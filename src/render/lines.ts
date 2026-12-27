@@ -64,8 +64,9 @@ export function promptCacheLine(f: Frame): string | null {
 /**
  * Cache hit rate of the most recent request: cache reads over its whole input
  * (uncached, cache reads, cache writes). Endpoints that never report cache writes
- * would pin a reads-over-cache-traffic rate at 100%. Shows `--` until a request
- * with cache activity, so the slot doesn't pop in mid-session.
+ * would pin a reads-over-cache-traffic rate at 100%, and report a full miss as no
+ * cache traffic at all. Shows `--` until the cache is first used, so the slot doesn't
+ * pop in mid-session.
  */
 export function cacheHitRateLine(f: Frame): string | null {
   if (f.config?.display?.showCacheHitRate !== true) return null;
@@ -74,7 +75,8 @@ export function cacheHitRateLine(f: Frame): string | null {
   const input = count(usage?.input_tokens);
   const write = count(usage?.cache_creation_input_tokens);
   const read = count(usage?.cache_read_input_tokens);
-  const rate = read + write > 0 ? `${((read / (input + write + read)) * 100).toFixed(1)}%` : '--';
+  const used = read + write > 0 || (input > 0 && f.stdin.prompt_cache?.caching_observed === true);
+  const rate = used ? `${((read / (input + write + read)) * 100).toFixed(1)}%` : '--';
   return `${label(t('label.cacheHitRate'), f.config?.colors)} ${rate}`;
 }
 
