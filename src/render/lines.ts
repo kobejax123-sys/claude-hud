@@ -1,6 +1,7 @@
 import { formatBytes } from '../memory.ts';
 import { t } from '../i18n/index.ts';
 import { displayLabel } from '../utils/sanitize.ts';
+import { runsNonClaudeModel } from '../stdin.ts';
 import type { Frame } from './frame.ts';
 import { critical, dim, getContextColor, getQuotaColor, label, quotaBar, RESET, warning } from './colors.ts';
 import { outputStyle } from './derive.ts';
@@ -40,6 +41,8 @@ export function promptCacheLine(f: Frame): string | null {
   const display = f.config?.display;
   const cache = f.stdin.prompt_cache;
   if (!display?.showPromptCache || !cache?.caching_observed) return null;
+  // Claude Code derives the expiry from Anthropic's TTLs, which other vendors' caches don't follow.
+  if (runsNonClaudeModel(f.stdin, f.transcript)) return null;
 
   const colors = f.config?.colors;
   const expiresAtMs = typeof cache.expires_at === 'number' ? cache.expires_at * 1000 : 0;

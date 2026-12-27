@@ -90,6 +90,13 @@ export function isVertexModelId(modelId?: string): boolean {
 
 const ENTERPRISE_MODEL_IDS = new Set(['opusplan', 'sonnetplan', 'haikuplan']);
 
+/** True when the requested or the served model isn't Claude. */
+export function runsNonClaudeModel(stdin: StdinData, transcript: TranscriptData | undefined): boolean {
+  return [stdin.model?.id?.trim(), sanitizeTranscriptModel(transcript?.lastAssistantModel)].some(
+    (id) => !!id && !/claude|anthropic/i.test(id) && !ENTERPRISE_MODEL_IDS.has(id.toLowerCase()),
+  );
+}
+
 const MINIMAX_ANTHROPIC_ENDPOINTS = new Set([
   'https://api.minimax.io/anthropic',
   'https://api.minimaxi.com/anthropic',
