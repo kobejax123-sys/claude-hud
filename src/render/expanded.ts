@@ -9,7 +9,7 @@ import { addedDirsLine, cacheHitRateLine, environmentLine, memoryLine, promptCac
 import { orderParts } from './order.ts';
 import {
   advisorPart, agentCountPart, authPart, compactionsPart, costPart, customLinePart, durationPart, extraPart, workflowCountPart, modelBadge,
-  projectParts, sessionNamePart, sessionTokensSummary, speedPart, versionPart, type Part,
+  projectParts, sessionNamePart, sessionTokensSummary, speedPart, ttftPart, versionPart, type Part,
 } from './parts.ts';
 import { usageParts } from './usage.ts';
 import { gitFilesLine } from './vcs.ts';
@@ -40,6 +40,7 @@ function projectLine(f: Frame): string | null {
   // Until cost is placed in elementOrder, it stays on the first line.
   if (!elementOrder(f).includes('cost')) add(costPart(f), 'cost');
   add(speedPart(f), 'speed');
+  add(ttftPart(f), 'speed');
   add(authPart(f), 'auth');
   add(customLinePart(f, 'last'));
   if (parts.length === 0) return null;

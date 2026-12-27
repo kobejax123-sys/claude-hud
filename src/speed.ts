@@ -118,3 +118,13 @@ export function getOutputSpeed(samples: unknown, transcript: TranscriptData): nu
     ?? (since !== null ? turnRate(list, previous ?? Number.NEGATIVE_INFINITY, since) : null)
     ?? computeTps(list[list.length - 1]);
 }
+
+/** The first-token wait of the latest main-chain request. Short replies count: the wait doesn't depend on length. */
+export function getTtft(samples: unknown): number | null {
+  if (typeof samples !== 'string') return null;
+  const list = samples.split('\n').flatMap((line) => {
+    const sample = line.trim() ? parseSample(line.trim()) : null;
+    return sample && isMainChainQuery(sample.querySource) && sample.ttftMs >= 0 ? [sample.ttftMs] : [];
+  });
+  return list.at(-1) ?? null;
+}

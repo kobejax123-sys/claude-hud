@@ -11,7 +11,7 @@ import { extraCmdLabel } from "./extra-cmd.ts";
 import { getMemoryUsage, readMemory, type MemoryFacts } from "./memory.ts";
 import { readAuthInfo } from "./auth.ts";
 import { getCostTotals } from "./daily-cost.ts";
-import { getOutputSpeed } from "./speed.ts";
+import { getOutputSpeed, getTtft } from "./speed.ts";
 import { externalUsageSnapshot, resolveUsage, type UsageTarget } from "./external-usage.ts";
 import { getTerminalWidth } from "./utils/terminal.ts";
 import { truncateToWidth, visibleWidth } from "./render/ansi.ts";
@@ -72,7 +72,7 @@ export async function renderStdin(stdin: StdinData, config: HudConfig, { ask, fi
   if (display.showMemoryUsage && config.lineLayout === "expanded") facts.push("memory");
   if (display.showUsage && display.externalUsagePath) facts.push("usage.read");
   if (display.externalUsageWritePath && stdinUsage) facts.push("usage.target");
-  if (display.showSpeed) facts.push("otel.speed");
+  if (display.showSpeed || display.showTtft) facts.push("otel.speed");
 
   const readTranscript = async (): Promise<TranscriptData> => {
     const data = await parseTranscript(paths.transcript ?? "", dataDir);
@@ -96,6 +96,7 @@ export async function renderStdin(stdin: StdinData, config: HudConfig, { ask, fi
         weeklyCostPeriod: display.weeklyCostPeriod }, { dataDir: () => dataDir, now: () => now })
       : null,
     outputSpeed: display.showSpeed ? getOutputSpeed(answers["otel.speed"], transcript) : null,
+    ttftMs: display.showTtft ? getTtft(answers["otel.speed"]) : null,
     gitStatus,
     usageData,
     memoryUsage: "memory" in answers ? getMemoryUsage(readMemory(answers.memory as MemoryFacts)) : null,

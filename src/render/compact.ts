@@ -8,7 +8,7 @@ import { cacheHitRateLine, promptCacheLine, sessionTimeLine } from './lines.ts';
 import { orderParts } from './order.ts';
 import {
   advisorPart, agentCountPart, authPart, compactionsPart, configCountParts, costPart, customLinePart, durationPart, extraPart, workflowCountPart,
-  modelBadge, projectParts, sessionNamePart, sessionTokensSummary, speedPart, versionPart, type Part,
+  modelBadge, projectParts, sessionNamePart, sessionTokensSummary, speedPart, ttftPart, versionPart, type Part,
 } from './parts.ts';
 import { usageParts } from './usage.ts';
 
@@ -42,6 +42,7 @@ function sessionLine(f: Frame): string {
   add(cacheHitRateLine(f));
   add(costPart(f), 'cost');
   add(speedPart(f), 'speed');
+  add(ttftPart(f), 'speed');
   add(extraPart(f), 'extra');
   add(agentCountPart(f), 'agentCount');
   add(workflowCountPart(f), 'workflowCount');

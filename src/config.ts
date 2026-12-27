@@ -156,6 +156,7 @@ export interface HudConfig {
     weeklyCostPeriod: WeeklyCostPeriod;
     showDuration: boolean;
     showSpeed: boolean;
+    showTtft: boolean;
     showTokenBreakdown: boolean;
     showUsage: boolean;
     usageValue: UsageValueMode;
@@ -268,6 +269,7 @@ export const DEFAULT_CONFIG: HudConfig = {
     weeklyCostPeriod: 'quota',
     showDuration: false,
     showSpeed: false,
+    showTtft: false,
     showTokenBreakdown: true,
     showUsage: true,
     usageValue: 'percent',

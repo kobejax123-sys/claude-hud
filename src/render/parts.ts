@@ -11,7 +11,7 @@ import { displayLabel, sanitizeDisplayText } from '../utils/sanitize.ts';
 import { truncateString } from '../utils/truncate.ts';
 import type { SessionTokenUsage } from '../types.ts';
 import type { Frame, Layout } from './frame.ts';
-import { custom, dim, label, model as modelColor, project as projectColor } from './colors.ts';
+import { custom, dim, label, model as modelColor, project as projectColor, warning } from './colors.ts';
 import { claudeCodeVersion, effort, sessionCostUsd, sessionDuration, sessionName } from './derive.ts';
 import { vcsPart } from './vcs.ts';
 
@@ -191,6 +191,15 @@ export function speedPart(f: Frame): string | null {
   if (!f.config?.display?.showSpeed) return null;
   const value = f.outputSpeed === null ? '--' : `${Math.round(f.outputSpeed)} ${t('format.tokPerSec')} ${speedEmoji(Math.round(f.outputSpeed))}`;
   return labeled(f, `speed: ${value}`);
+}
+
+const SLOW_TTFT_MS = 10_000;
+
+/** `ttft 1.2s`: how long the latest request waited for its first token; warning colour past 10s. */
+export function ttftPart(f: Frame): string | null {
+  if (!f.config?.display?.showTtft) return null;
+  const text = `ttft ${f.ttftMs === null ? '--' : `${(f.ttftMs / 1000).toFixed(1)}s`}`;
+  return f.ttftMs !== null && f.ttftMs > SLOW_TTFT_MS ? warning(text, f.config?.colors) : labeled(f, text);
 }
 
 export function authPart(f: Frame): string | null {
