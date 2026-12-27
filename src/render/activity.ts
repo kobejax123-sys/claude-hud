@@ -38,7 +38,8 @@ function toolsLine(f: Frame): string | null {
       // A Bash target is a command line, not a path: keep the program name.
       const shown = !tool.target ? '' : tool.name === 'Bash' ? truncateString(sanitizeDisplayText(tool.target), 20) : shortenPath(tool.target);
       const target = shown ? label(`: ${shown}`, colors) : '';
-      return `${yellow('◐')} ${cyan(shortenToolName(tool.name, maxLength))}${target}`;
+      const elapsed = display?.showToolTime === true ? ` ${label(`(${formatElapsed(tool, f.now)})`, colors)}` : '';
+      return `${yellow('◐')} ${cyan(shortenToolName(tool.name, maxLength))}${target}${elapsed}`;
     });
 
   const counts = new Map<string, number>();
@@ -82,8 +83,8 @@ function shortModel(model: string | undefined): string | undefined {
   return /^claude-$/i.test(id) ? undefined : cleaned;
 }
 
-function formatElapsed(agent: AgentEntry, now: number): string {
-  const ms = Math.max(0, (agent.endTime?.getTime() ?? now) - agent.startTime.getTime());
+function formatElapsed(entry: { startTime: Date; endTime?: Date }, now: number): string {
+  const ms = Math.max(0, (entry.endTime?.getTime() ?? now) - entry.startTime.getTime());
   if (ms < 1000) return '<1s';
   if (ms < 60_000) return `${Math.round(ms / 1000)}s`;
   const totalSeconds = Math.floor(ms / 1000);

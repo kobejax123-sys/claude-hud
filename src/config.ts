@@ -166,6 +166,7 @@ export interface HudConfig {
     showModelScopedUsage: boolean;
     usagePace: boolean;
     showTools: boolean;
+    showToolTime: boolean;
     showSkills: boolean;
     showMcp: boolean;
     toolNameMaxLength: number;
@@ -279,6 +280,7 @@ export const DEFAULT_CONFIG: HudConfig = {
     showModelScopedUsage: true,
     usagePace: false,
     showTools: false,
+    showToolTime: false,
     showSkills: false,
     showMcp: false,
     toolNameMaxLength: 0,

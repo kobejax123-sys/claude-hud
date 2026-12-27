@@ -73,6 +73,7 @@ export const DESCRIPTIONS: Record<string, string> = {
   "display.contextWarningThreshold": "Context percentage at which the context bar turns the warning colour",
   "display.contextCriticalThreshold": "Context percentage at which the context bar turns the critical colour and shows the token breakdown",
   "display.showTools": "Show tools activity line",
+  "display.showToolTime": "Show how long each running tool on the tools line has been going, e.g. `(2m 10s)`; needs `display.showTools`",
   "display.showSkills": "Show active Skills detected from `Skill` tool invocations",
   "display.showMcp": "Show active MCP servers detected from `mcp__server__tool` invocations",
   "display.toolNameMaxLength": "Maximum displayed tool-name length. `0` keeps full names; MCP names may shorten to their final segment when truncating",
