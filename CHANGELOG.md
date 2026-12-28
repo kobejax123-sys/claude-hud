@@ -4,6 +4,19 @@ All notable changes to Claude HUD will be documented in this file.
 
 ## [Unreleased]
 
+## [0.24.5] - 2026-12-28
+
+### Added
+- `display.showTtft` shows how long the latest main-conversation request waited for its first token, `ttft 1.2s`, in the warning colour past 10s. Needs the same OpenTelemetry settings as `display.showSpeed`, and shows `ttft --` without them.
+- `display.showToolTime` shows the elapsed time of a tool that is still running.
+
+### Changed
+- The speed segment now reads `tps 85 🚗` instead of `speed: 85 tps 🚗`, and `tps --` until a request is measured.
+
+### Fixed
+- The prompt cache expiry is hidden for non-Claude models, which do not follow Anthropic's cache TTLs.
+- A full cache miss shows `0.0%` instead of `--` when the provider reports no cache writes.
+
 ## [0.24.0] - 2026-12-28
 
 This fork's changes, carried on top of upstream v0.23.0.
