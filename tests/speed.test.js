@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeTps, getOutputSpeed, isMainChainQuery, parseSample } from '../src/speed.ts';
+import { computeTps, getOutputSpeed, getTtft, isMainChainQuery, parseSample } from '../src/speed.ts';
 
 const NO_TURNS = { tools: [], skills: [], mcpServers: [], mcpErrors: [], agents: [], todos: [] };
 const turns = (last, previous) => ({ ...NO_TURNS, lastTurnEndAt: new Date(last), ...(previous ? { previousTurnEndAt: new Date(previous) } : {}) });
@@ -73,4 +73,12 @@ test('speed leaves out subagents, unparseable timestamps and truncated lines', (
     '{"ts":"2026-09-11T03:02:00Z","outputTokens":1000,"durat',
   );
   assert.equal(Math.round(getOutputSpeed(samples, turns('2026-09-11T02:00:00Z'))), 100);
+});
+
+test('ttft is the latest main-chain wait above zero, however short the reply', () => {
+  const sample = (ttftMs, extra = {}) => ({ ts: '2026-09-11T02:00:00Z', outputTokens: 12, durationMs: 9000, ttftMs, ...extra });
+  assert.equal(getTtft(text(sample(800), sample(1200))), 1200);
+  assert.equal(getTtft(text(sample(1200), sample(0), sample(-1), sample(5000, { querySource: 'agent:explore' }), '{"ts":')), 1200);
+  assert.equal(getTtft(text(sample(0))), null);
+  assert.equal(getTtft(null), null);
 });

@@ -50,7 +50,7 @@ export const DESCRIPTIONS: Record<string, string> = {
   "display.showOutputStyle": "Show the current output style as `style: <name>`",
   "display.showDuration": "Show how long the session has been running, e.g. `⏱ 5m`",
   "display.showSpeed": "Show the output speed measured from Claude Code's OpenTelemetry export, `tps 85`; `tps --` until a request is measured or when telemetry is off",
-  "display.showTtft": "Show how long the latest main-conversation request waited for its first token, `ttft 1.2s`, in the warning colour past 10s; needs the same OpenTelemetry settings as `display.showSpeed`, and shows `ttft --` without them",
+  "display.showTtft": "Show how long the latest main-conversation request waited for its reply to start, `ttft 1.2s`, in the warning colour past 10s; needs the same OpenTelemetry settings as `display.showSpeed`, and shows `ttft --` without them",
   "display.showUsage": "Show Claude subscriber usage limits when available",
   "display.usageValue": "Usage display format (`25%` used, or `75%` remaining)",
   "display.usageBarEnabled": "Display usage as visual bar instead of text",

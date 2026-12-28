@@ -7,7 +7,7 @@ All notable changes to Claude HUD will be documented in this file.
 ## [0.24.5] - 2026-12-28
 
 ### Added
-- `display.showTtft` shows how long the latest main-conversation request waited for its first token, `ttft 1.2s`, in the warning colour past 10s. Needs the same OpenTelemetry settings as `display.showSpeed`, and shows `ttft --` without them.
+- `display.showTtft` shows how long the latest main-conversation request waited for its reply to start, `ttft 1.2s`, in the warning colour past 10s. Needs the same OpenTelemetry settings as `display.showSpeed`, and shows `ttft --` without them. A request reported with a zero wait is skipped.
 - `display.showToolTime` shows the elapsed time of a tool that is still running.
 
 ### Changed

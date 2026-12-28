@@ -124,7 +124,7 @@ export function getTtft(samples: unknown): number | null {
   if (typeof samples !== 'string') return null;
   const list = samples.split('\n').flatMap((line) => {
     const sample = line.trim() ? parseSample(line.trim()) : null;
-    return sample && isMainChainQuery(sample.querySource) && sample.ttftMs >= 0 ? [sample.ttftMs] : [];
+    return sample && isMainChainQuery(sample.querySource) && sample.ttftMs > 0 ? [sample.ttftMs] : [];
   });
   return list.at(-1) ?? null;
 }
