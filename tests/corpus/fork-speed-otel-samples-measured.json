@@ -21,7 +21,7 @@
   },
   "expect": [
     "exit 0",
-    "contains speed: 200 tps",
+    "contains tps 200",
     "lacks Infinity",
     "lacks NaN",
     "only safe escapes",

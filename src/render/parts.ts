@@ -186,11 +186,11 @@ function speedEmoji(tps: number): string {
   return '🛸';
 }
 
-/** `speed: 85 tps 🚗`, holding the last measured rate; `speed: --` until one exists. */
+/** `tps 85 🚗`, holding the last measured rate; `tps --` until one exists. */
 export function speedPart(f: Frame): string | null {
   if (!f.config?.display?.showSpeed) return null;
-  const value = f.outputSpeed === null ? '--' : `${Math.round(f.outputSpeed)} ${t('format.tokPerSec')} ${speedEmoji(Math.round(f.outputSpeed))}`;
-  return labeled(f, `speed: ${value}`);
+  const value = f.outputSpeed === null ? '--' : `${Math.round(f.outputSpeed)} ${speedEmoji(Math.round(f.outputSpeed))}`;
+  return labeled(f, `${t('format.tokPerSec')} ${value}`);
 }
 
 const SLOW_TTFT_MS = 10_000;
